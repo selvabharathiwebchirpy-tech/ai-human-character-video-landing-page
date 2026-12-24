@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Human Character Video Playbook</title>
+<meta name="description" content="A step-by-step playbook for turning your photo into a realistic AI presenter for your promo video.">
+<link rel="preload" href="fonts/cormorant-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-bold-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-bold-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+
+@font-face{font-family:"DM Sans";font-weight:300 600;font-display:swap;src:url(fonts/dm-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:"DM Sans";font-weight:300 600;font-display:swap;src:url(fonts/dm-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+
+:root{
+  --ink:#121212; --soft:#484848; --line:#e6e4e1; --grey:#f8f8f7;
+  --orange:#e8791c; --sage:#bbd18e; --pink:#fbc0cd; --lav:#dcd6fa; --aqua:#bce0e7; --butter:#fbe0a6;
+  --mist:#f2f6f4; --peach:#fff2ec; --sky:#eef4fb; --lilac:#f4f1fd;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans","Segoe UI",sans-serif;
+  --pad:clamp(76px,9vw,132px);
+  --mesh:radial-gradient(60% 70% at 4% 18%,#d3e9ea 0,transparent 70%),radial-gradient(50% 60% at 88% 34%,#dcd8f2 0,transparent 72%),radial-gradient(60% 60% at 42% 92%,#fcd9c0 0,transparent 72%),radial-gradient(45% 45% at 98% 98%,#d5e8d8 0,transparent 75%),radial-gradient(45% 45% at 12% 88%,#d6e6df 0,transparent 75%),#faf6f2;
+  --spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M3 17l9 5M10 6l7 11M24 3l1 10'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+*,*::before{font-feature-settings:"lnum"!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:300 18px/1.6 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(43px,min(6vw,9.6vh),84px)}
+h2{font-size:clamp(38px,4.6vw,64px);max-width:15em;margin-inline:auto}
+h3{font-size:29px;line-height:1.1;letter-spacing:-.015em}
+p{text-wrap:pretty}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.wrap{width:min(1140px,100% - 48px);margin-inline:auto}
+section{padding-block:var(--pad)}
+.grey{background:var(--grey)}
+.center{text-align:center}
+.lead{max-width:38em;margin:20px auto 0;color:var(--soft)}
+.lead + .lead{margin-top:12px}
+.center .btn{margin-top:28px}
+.sp{position:relative;display:inline-block}
+.sp::before{content:"";position:absolute;right:calc(100% - .16em);bottom:calc(100% - .34em);width:.46em;height:.4em;min-width:20px;min-height:17px;background:var(--tick,var(--orange));-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;color:#fff;font-weight:400;text-decoration:none;white-space:nowrap;background:linear-gradient(160deg,#4a4a4a 0,#1b1b1b 42%,#0c0c0c 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 5px rgba(255,255,255,.12),12px 20px 28px -8px rgba(18,18,18,.34);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 5px rgba(255,255,255,.12),14px 26px 32px -8px rgba(18,18,18,.4)}
+.btn:active{transform:none}
+.icon{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;display:block}
+.dot{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;border-radius:99px;border:1.5px solid #fff;box-shadow:0 14px 26px -10px rgba(60,50,40,.26)}
+.sage{background:var(--sage)}
+
+/* hero */
+.hero{position:relative;margin:12px;border-radius:32px;padding:0 0 64px;overflow:hidden;background:var(--mesh)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:24px 0}
+.brand{font:700 24px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.nav ul{display:flex;background:rgba(255,255,255,.55);border-radius:99px;padding:0 10px}
+.nav li a{display:block;font-size:15px;font-weight:400;text-decoration:none;white-space:nowrap;padding:11px 14px}
+.nav li a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn{justify-self:end;min-height:46px;padding:0 22px;font-size:15px}
+.top{position:relative;padding-top:clamp(14px,3vh,34px)}
+.top h1 > span{display:block}
+.top .sub{font-size:20px;margin-top:18px;color:#333}
+.price{margin-top:6px;font-weight:400}
+.top .btn{margin-top:22px}
+.float{position:absolute;z-index:2;height:50px;padding:0 20px;gap:5px}
+.f1{left:0;top:54%;transform:rotate(-8deg)}
+.f2{right:0;top:44px;transform:rotate(8deg);background:#fff;gap:12px;color:var(--ink)}
+.f1 i{width:3.5px;height:var(--h);border-radius:3px;background:var(--ink);animation:talk .9s ease-in-out infinite alternate}
+.f1 i:nth-child(2n){animation-delay:-.45s}.f1 i:nth-child(3n){animation-delay:-.7s}
+@keyframes talk{to{transform:scaleY(.35)}}
+.f2 span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.f2 .face{width:22px}
+.ghost{position:absolute;left:50%;bottom:-.17em;transform:translateX(-50%);font:700 24.5vw/.8 var(--serif);letter-spacing:-.05em;color:rgba(86,124,120,.13);white-space:nowrap;pointer-events:none;user-select:none}
+.ghost::before{content:"Playbook"}
+
+/* reel placeholder, 9:16 */
+.reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;display:grid;place-items:center;border:2px solid var(--ink);outline:4px solid #fff;box-shadow:0 26px 44px -14px rgba(70,50,60,.4)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .face{width:60%}
+.r1{background:linear-gradient(170deg,#c5e4ea,#f7d3dc)}
+.r2{background:linear-gradient(170deg,#fbc877,#f3a58e)}
+.r3{background:linear-gradient(170deg,#d8d0fa,#c4dca0)}
+.r4{background:linear-gradient(170deg,#fbc0cd,#fbdca0)}
+.play{position:absolute;left:14px;top:14px;height:30px;width:46px;border-radius:99px;background:#fff;display:grid;place-items:center}
+.play::after{content:"";margin-left:2px;border:solid transparent;border-width:5.5px 0 5.5px 9px;border-left-color:var(--ink)}
+.face{display:block;overflow:visible}
+.lid{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.fan{position:relative;display:flex;justify-content:center;margin-top:60px}
+.slot{width:clamp(108px,25vw,250px);transform:translateY(var(--y)) rotate(var(--a));transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.9,.25,1) backwards}
+.slot:nth-child(1){--a:-10deg;--y:34px;--from:100%}
+.slot:nth-child(2){--a:2deg;--y:0px;--from:0%;z-index:1;margin-inline:-6px}
+.slot:nth-child(3){--a:12deg;--y:40px;--from:-100%}
+.slot:nth-child(3) .play{left:auto;right:14px}
+.slot:hover{transform:translateY(-6px) rotate(0);z-index:2}
+@keyframes deal{from{transform:translateX(var(--from)) rotate(0)}}
+
+/* problem */
+.parts{position:relative;isolation:isolate;display:flex;justify-content:center;gap:28px;width:fit-content;margin:64px auto 0;padding:32px 40px 26px}
+.parts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:56px;background:linear-gradient(160deg,#4a4a4a,#1b1b1b 42%,#0c0c0c);box-shadow:14px 26px 34px -10px rgba(18,18,18,.35)}
+.parts span{display:grid;justify-items:center;gap:14px;width:104px}
+.parts i{width:104px;height:104px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--ink)}
+.parts .icon{width:44px;height:44px}
+.parts b{font:600 19px/1.2 var(--sans);color:#fff;white-space:nowrap}
+
+/* ideas */
+.mist{background:var(--mist);--tick:#a3be6d}.peach{background:var(--peach)}.sky{background:var(--sky);--tick:#3f66d8}.lilac{background:var(--lilac);--tick:#8c75dc}
+.ideas,.ideas thead{display:block}
+.ideas th,.ideas td{display:block;text-align:left;font-weight:300}
+.ideas thead tr{display:flex;justify-content:center;align-items:baseline;gap:22px;margin:22px 0 40px}
+.ideas thead th:first-child{font:700 24px/1.2 var(--serif)}
+.ideas thead th:last-child{color:var(--soft)}
+.ideas tbody{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:44px}
+.ideas tbody tr{display:block;border-radius:24px;padding:26px 24px 30px}
+.ideas tbody tr:nth-child(odd){transform:translateY(44px)}
+.ideas .name{display:block;margin-top:58px;font:700 29px/1.05 var(--serif);letter-spacing:-.015em}
+.ideas td{margin-top:12px;color:var(--soft);line-height:1.5}
+
+/* inside: stacked paper */
+.stack{position:relative;max-width:1000px;margin:72px auto 0}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;border-radius:28px}
+.stack::before{background:var(--pink);transform:rotate(1.6deg)}
+.stack::after{background:var(--lav);transform:rotate(-1.5deg)}
+.sheet{position:relative;z-index:1;background:var(--aqua);border-radius:28px;padding:58px 44px 40px}
+.label{position:absolute;z-index:2;top:-30px;left:50%;transform:translateX(-50%) rotate(-3deg);padding:13px 30px 16px;font:700 27px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.sheet ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
+.sheet li{display:flex;gap:16px;align-items:flex-start;line-height:1.45}
+.sheet li b{font:700 24px/1.1 var(--serif)}
+.sheet li:last-child{grid-column:1/-1;justify-self:center;padding-inline:20px 34px!important;background:#fff;border-radius:20px;padding:16px 20px;align-items:center;justify-content:center}
+.sheet li:last-child .dot{background:var(--aqua)}
+
+/* tools */
+.say{margin:34px auto 12px;padding:16px 46px 24px;background:#fff;font:700 56px/1 var(--serif);letter-spacing:-.02em;transform:rotate(-4deg)}
+
+/* steps */
+.how-body{display:grid;grid-template-columns:300px 1fr;gap:76px;margin-top:64px;align-items:start}
+.how-body .reel{position:sticky;top:40px;transform:rotate(-4deg);margin:16px 0 0 8px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;border-radius:24px;padding:26px 30px 28px 26px;background:var(--mist)}
+.steps li:nth-child(2){background:var(--peach)}.steps li:nth-child(3){background:var(--sky)}.steps li:nth-child(4){background:var(--lilac)}.steps li:nth-child(5){background:#f1f6e4}
+.steps li::before{content:counter(s);font:700 54px/.72 var(--serif)}
+.steps p{margin-top:8px;color:var(--soft)}
+.band{margin-top:72px;background:var(--mesh);border-radius:28px;padding:clamp(40px,5.4vw,76px) clamp(24px,5vw,72px);font:700 clamp(30px,3.9vw,52px)/1.06 var(--serif);letter-spacing:-.02em;text-align:center;text-wrap:balance}
+
+/* who */
+.arc{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:60px;padding-bottom:36px}
+.arc li{line-height:1.5}
+.arc li:nth-child(even){transform:translateY(36px)}
+.head{width:112px;height:112px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 16px 28px -12px rgba(70,50,60,.3)}
+.head .face{width:62%}
+.arc li:nth-child(1) .head{background:var(--sage)}.arc li:nth-child(2) .head{background:var(--pink)}.arc li:nth-child(3) .head{background:var(--butter)}.arc li:nth-child(4) .head{background:var(--aqua)}.arc li:nth-child(5) .head{background:var(--lav)}
+
+/* pricing */
+.offer{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;max-width:980px;margin:52px auto 0;padding:22px;border-radius:34px;background:#E3FBE3;border:2px solid var(--ink);box-shadow:0 36px 60px -28px rgba(70,50,60,.45);text-align:left}
+.ticket{background:#fff;border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ticket h3{font-size:32px}
+.cost{font:700 clamp(96px,12vw,156px)/1 var(--serif);letter-spacing:-.03em;margin-top:18px}
+.get{display:flex;flex-direction:column;justify-content:center;padding:14px 18px}
+.get li{position:relative;padding:14px 0 14px 34px;border-bottom:1px solid rgba(18,18,18,.12);line-height:1.5;font-weight:400}
+.get li::before{content:"";position:absolute;left:4px;top:19px;width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.get li:last-child{border:0}
+.get .btn{margin-top:22px;min-height:66px;font-size:21px}
+.extra{display:grid;grid-template-columns:1fr 1.05fr auto;gap:32px;align-items:center;max-width:980px;margin:40px auto 0;padding:36px 34px;background:var(--lilac);border:2px solid #b9aaf0;border-radius:28px;text-align:left;font-size:17px;line-height:1.5;color:var(--ink);box-shadow:0 24px 40px -26px rgba(70,50,110,.45)}
+.extra .ask{font-weight:400;margin-bottom:6px}
+.extra h3{font-size:30px}
+.fee{margin-top:12px}
+.fee b{display:block;font:700 52px/1 var(--serif);letter-spacing:-.02em}
+.fee span{font:700 21px/1.4 var(--serif)}
+.extra li{padding:10px 0;border-bottom:1px solid rgba(18,18,18,.12);font-weight:400}
+.extra li:last-child{border:0}
+.btn.ghostly{min-height:54px}
+
+/* faq */
+.faq{max-width:820px;margin:48px auto 0;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:20px;padding:0 26px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font:700 26px/1.15 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--ink);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--soft)}
+
+/* final + footer */
+.final{position:relative;overflow:hidden;margin:12px;border-radius:32px;background:var(--mesh);padding:var(--pad) 0 0}
+.final .head{background:var(--butter);width:124px;height:124px;margin-bottom:30px}
+.final .lead{color:#333}
+.foot{position:relative;margin:clamp(72px,8vw,112px) auto 0;width:min(920px,calc(100% - 32px));background:#fff;border:1.5px solid var(--ink);border-radius:28px;box-shadow:0 22px 40px -22px rgba(18,18,18,.35);text-align:center;font-size:15px;font-weight:400;color:#222;padding:36px 24px 32px}
+.final{padding-bottom:clamp(16px,3vw,40px)}
+.foot p{max-width:680px;margin:0 auto 14px}
+.foot b{color:var(--ink);font-weight:600}
+.foot .sup{font-size:17px}.foot .sup a{color:var(--ink);font-weight:600;text-decoration:none}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px}
+.foot nav a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.foot nav a[href]:hover{color:var(--ink)}
+
+/* drawings behind ideas */
+#make{position:relative;isolation:isolate}
+.deco{position:absolute;z-index:-1;left:50%;top:0;width:calc(100vw - 16px);height:100%;transform:translateX(-50%);fill:none;stroke:#6f7f8c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.17;pointer-events:none}
+
+.say{display:inline-flex;gap:16px}
+.claude{width:52px;height:52px;fill:#d97757;flex:none}
+
+/* floating icon on each step */
+.steps{gap:26px}
+.steps li{position:relative}
+.pin{position:absolute;top:-16px;right:-12px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 14px 24px -10px rgba(60,50,40,.35);animation:bob 3.2s ease-in-out infinite alternate}
+.steps li:nth-child(even) .pin{animation-delay:-1.6s}
+.pin{transition:background .35s,color .35s,box-shadow .35s}
+.steps li.on .pin{background:var(--ink);color:#fff;box-shadow:0 0 0 6px rgba(18,18,18,.12),0 16px 26px -8px rgba(18,18,18,.5)}
+@keyframes bob{to{transform:translateY(-7px) rotate(6deg)}}
+
+/* illustrations */
+.arc{gap:16px}
+.art{width:100%;aspect-ratio:1;margin-bottom:18px;overflow:hidden;border:4px solid #fff;border-radius:24px;background:#fdf0f0;box-shadow:0 16px 28px -16px rgba(70,50,60,.3)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+
+@media(max-width:1080px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.float{display:none}}
+@media(max-width:900px){
+  .ideas tbody{grid-template-columns:1fr 1fr;gap:14px;padding-bottom:0}
+  .ideas tbody tr:nth-child(n){transform:none}.ideas .name{margin-top:36px}
+  .offer{grid-template-columns:1fr}
+  .extra{grid-template-columns:1fr;gap:16px}.extra .btn{justify-self:start}
+  .how-body{grid-template-columns:200px 1fr;gap:40px}
+  .arc{grid-template-columns:1fr;gap:18px;text-align:left;padding:0;max-width:480px;margin-inline:auto}
+  .arc li:nth-child(n){transform:none;display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:center}
+  .arc .head{width:80px;height:80px;margin:0}
+}
+@media(max-width:680px){
+  body{font-size:17px}
+  .wrap{width:calc(100% - 36px)}
+  .hero,.final{margin:8px;border-radius:26px}.hero{padding-bottom:56px}
+  .nav{padding:16px 0;gap:12px}.brand{font-size:19px}.nav .btn{padding:0 16px;font-size:14px;min-height:44px}
+  .top .sub{font-size:18px}
+  .fan{margin-top:44px}.fan .reel{border-radius:16px;outline-width:3px}
+  .fan .play{left:9px;top:9px;width:36px;height:24px}.slot:nth-child(3) .play{right:9px}
+  .ideas tbody tr{padding:18px 16px 22px}.ideas .name{font-size:24px}.ideas td{font-size:16px}
+  .sheet{padding:48px 20px 20px}.sheet ul{grid-template-columns:1fr;gap:20px}.label{font-size:23px;padding:12px 24px 14px}
+  .sheet li:last-child{padding:14px}
+  .how-body{grid-template-columns:1fr;gap:44px;margin-top:44px}
+  .how-body .reel{position:relative;top:0;width:210px;margin:0 auto}
+  .steps li{grid-template-columns:46px 1fr;padding:22px 20px 24px}
+  .offer{padding:12px;border-radius:28px;gap:10px}.ticket{padding:28px 18px}.ticket h3{font-size:27px}.get{padding:6px 10px 12px}.get .btn{width:100%}.extra{padding:22px 20px}
+  .faq details{padding:0 20px}.faq details p{padding-right:0}.faq summary{font-size:24px}
+}
+@media(max-width:900px){.arc li:nth-child(n){grid-template-columns:128px 1fr}.art{margin:0;border-radius:18px}}
+@media(max-width:680px){
+  .parts{gap:4px;width:100%;padding:20px 8px 16px;margin-top:44px}.parts::before{border-radius:32px}.parts span{width:20%;gap:10px}.parts i{width:54px;height:54px}.parts .icon{width:24px;height:24px}.parts b{font-size:13px}
+  .pin{width:46px;height:46px;right:-6px;top:-18px}
+  .claude{width:42px;height:42px}
+}
+/* longer product name stays on one line */
+@media(min-width:681px){.brand{font-size:21px;white-space:nowrap}.nav li a{padding-inline:11px}}
+
+/* two tools */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px;margin:8px auto 24px}
+.tool p{color:var(--soft);max-width:22em;margin-inline:auto}
+.say{align-items:center}
+.say .icon{width:48px;height:48px}
+@media(max-width:680px){.tools{grid-template-columns:1fr}.say{font-size:44px}}
+
+/* floating idea cards */
+.ideas tbody{row-gap:22px}
+.ideas tbody tr{animation:float 3.6s ease-in-out infinite alternate}
+.ideas tbody tr:nth-child(2){animation-delay:-1.8s}
+.ideas tbody tr:nth-child(3){animation-delay:-.9s}
+.ideas tbody tr:nth-child(4){animation-delay:-2.7s}
+@keyframes float{from{translate:0 6px}to{translate:0 -10px}}
+/* icon effects in the dark box: bob, ripple, wiggle */
+.parts i{position:relative;animation:hover 2.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.parts i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);opacity:0;animation:ripple 3s ease-out infinite;animation-delay:var(--r,0s)}
+.parts .icon{animation:wiggle 3s ease-in-out infinite;animation-delay:var(--r,0s)}
+.parts span:nth-child(2){--d:-2.2s;--r:.6s}
+.parts span:nth-child(3){--d:-1.6s;--r:1.2s}
+.parts span:nth-child(4){--d:-1s;--r:1.8s}
+.parts span:nth-child(5){--d:-.4s;--r:2.4s}
+@keyframes hover{from{translate:0 3px}to{translate:0 -5px}}
+@keyframes ripple{0%{opacity:.8;scale:1}45%,100%{opacity:0;scale:1.4}}
+@keyframes wiggle{0%,30%,100%{rotate:0deg;scale:1}7%{rotate:-12deg;scale:1.15}15%{rotate:10deg;scale:1.15}23%{rotate:-4deg}}
+/* glass bar that follows the reader */
+.final{padding-bottom:96px}
+.bar{position:fixed;z-index:50;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;width:min(1080px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 26px;border-radius:99px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(18,18,18,.08),0 14px 32px -14px rgba(18,18,18,.3),inset 0 1px 0 rgba(255,255,255,.8);transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .35s,visibility .35s}
+.bar.show{transform:translate(-50%,0);visibility:visible}
+.bar p{margin:0;font:700 24px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
+.bar .btn{flex:none;min-height:46px;padding:0 24px;font-size:15px;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 8px 18px -8px rgba(18,18,18,.4)}
+@media(max-width:680px){.bar{bottom:calc(8px + env(safe-area-inset-bottom));gap:10px;padding:8px 8px 8px 18px}.bar p{font-size:17px}.bar .btn{padding:0 14px;font-size:14px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="smile" viewBox="0 0 100 70"><g class="lid"><circle cx="28" cy="22" r="17" fill="#fff"/><circle cx="72" cy="22" r="17" fill="#fff"/><circle cx="32" cy="23" r="7.5" fill="#161616"/><circle cx="76" cy="23" r="7.5" fill="#161616"/></g><path d="M36 52q14 14 28 0" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="talk" viewBox="0 0 100 70"><g class="lid"><circle cx="28" cy="22" r="17" fill="#fff"/><circle cx="72" cy="22" r="17" fill="#fff"/><circle cx="28" cy="18" r="7.5" fill="#161616"/><circle cx="72" cy="18" r="7.5" fill="#161616"/></g><path d="M36 48h28q0 20-14 20t-14-20z" fill="#161616"/></symbol>
+  <symbol id="look" viewBox="0 0 100 70"><g class="lid"><circle cx="28" cy="22" r="17" fill="#fff"/><circle cx="72" cy="22" r="17" fill="#fff"/><circle cx="22" cy="25" r="7.5" fill="#161616"/><circle cx="66" cy="25" r="7.5" fill="#161616"/></g><circle cx="48" cy="57" r="7" fill="#161616"/></symbol>
+  <symbol id="grin" viewBox="0 0 100 70"><g fill="none" stroke="#161616" stroke-width="4.5" stroke-linecap="round"><path d="M14 26q14-16 28 0M58 26q14-16 28 0"/></g><path d="M30 44h40q-2 22-20 22t-20-22z" fill="#fff" stroke="#161616" stroke-width="4" stroke-linejoin="round"/></symbol>
+
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4.5 3.4-6.5 7.5-6.5s7.5 2 7.5 6.5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M9 15l-1-1c1-5 5-10 12-11-1 7-6 11-11 12zM8 14l-4-1 3-4h4M10 16l1 4 4-3v-4M6 18l-2 2"/><circle cx="14.5" cy="8.5" r="1.6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.3 10.8l6.4-3.6M8.3 13.2l6.4 3.6"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM10 20.5h4"/></symbol>
+  <symbol id="i-script" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><circle cx="15" cy="12" r="6"/><path d="M3 8h5M2 12h4M3 16h5"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-caption" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15h4M14 15h3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+</svg>
+
+<div class="bar">
+  <p>₹499 · AI Human Character Video Playbook</p>
+  <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+</div>
+
+<main id="top">
+
+<div class="hero">
+  <span class="ghost" aria-hidden="true"></span>
+  <header class="nav wrap">
+    <a class="brand" href="#top">AI Human Character Video Playbook</a>
+    <nav><ul>
+      <li><a href="#make">What you can make</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#who">Who it’s for</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+  </header>
+  <div class="top wrap center">
+    <div class="float pill sage f1" aria-hidden="true"><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:24px"></i><i style="--h:16px"></i><i style="--h:22px"></i><i style="--h:9px"></i></div>
+    <div class="float pill f2" aria-hidden="true"><span style="background:var(--butter)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#grin"/></svg></span><span style="background:var(--pink)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#smile"/></svg></span><span style="background:var(--aqua)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg></span></div>
+    <h1><span><span class="sp">Camera</span> shy?</span> <span>Let an AI presenter do the talking.</span></h1>
+    <p class="sub">A step-by-step playbook for turning your photo into a realistic AI presenter for your promo video.</p>
+    <p class="price">₹499 · AI Human Character Video Playbook</p>
+    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+  </div>
+  <!-- VIDEO PLACEHOLDERS: put a file path in data-video, e.g. data-video="videos/reel-1.mp4" -->
+  <div class="fan">
+    <div class="slot"><div class="reel r1" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#smile"/></svg><span class="play"></span></div></div>
+    <div class="slot"><div class="reel r2" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg><span class="play"></span></div></div>
+    <div class="slot"><div class="reel r3" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#look"/></svg><span class="play"></span></div></div>
+  </div>
+</div>
+
+<section class="wrap center">
+  <h2>You want to show up on video. Recording it is the hard part.</h2>
+  <p class="lead">Filming yourself takes time, a camera setup and editing skills. When you’re busy running a business, the video keeps getting put off.</p>
+  <p class="lead">With this playbook, you share your photo and talk about your business. It writes the script, creates an AI version of you that speaks it, and edits the finished reel.</p>
+  <div class="parts"><span style="--c:var(--butter)"><i><svg class="icon"><use href="#i-photo"/></svg></i><b>Photo</b></span><span style="--c:var(--sage)"><i><svg class="icon"><use href="#i-script"/></svg></i><b>Script</b></span><span style="--c:var(--pink)"><i><svg class="icon"><use href="#i-person"/></svg></i><b>Presenter</b></span><span style="--c:var(--aqua)"><i><svg class="icon"><use href="#i-voice"/></svg></i><b>Voice</b></span><span style="--c:var(--lav)"><i><svg class="icon"><use href="#i-caption"/></svg></i><b>Editing</b></span></div>
+</section>
+
+<section class="wrap" id="make" style="padding-top:0">
+  <svg class="deco" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(40 60) rotate(-12) scale(1)"><rect width="120" height="80" rx="10"/><path d="M22 0v80M98 0v80M0 20h22M0 40h22M0 60h22M98 20h22M98 40h22M98 60h22"/><path d="M50 26v28l24-14z"/></g><g transform="translate(1300 50) rotate(10) scale(1)"><rect y="28" width="100" height="62" rx="8"/><path d="M0 28L94 2l6 20L8 46M24 21l18 12M50 14l18 12M76 7l16 11"/></g><g transform="translate(30 450) rotate(8) scale(1)"><path d="M10 0h90a10 10 0 0 1 10 10v46a10 10 0 0 1-10 10H46L22 86V66H10A10 10 0 0 1 0 56V10A10 10 0 0 1 10 0z"/><path d="M26 24h58M26 42h36"/></g><g transform="translate(1310 460) rotate(-14) scale(1)"><path d="M0 90l8-28L68 2l20 20-60 60zM56 14l20 20M8 62l20 20"/></g><g transform="translate(230 30) rotate(0) scale(1)"><path d="M20 0q3 17 20 20-17 3-20 20-3-17-20-20Q17 17 20 0z"/></g><g transform="translate(1190 190) rotate(0) scale(0.7)"><path d="M20 0q3 17 20 20-17 3-20 20-3-17-20-20Q17 17 20 0z"/></g><g transform="translate(110 270) rotate(-8) scale(1)"><circle cx="36" cy="36" r="36"/><path d="M28 21v30l24-15z"/></g><g transform="translate(1320 280) rotate(0) scale(0.9)"><rect x="18" width="32" height="56" rx="16"/><path d="M2 40a32 32 0 0 0 64 0M34 72v22M16 94h36"/></g><g transform="translate(330 570) rotate(0) scale(1)"><path d="M0 30q20-40 40 0t40 0 40 0 40 0"/></g><g transform="translate(960 575) rotate(0) scale(1)"><path d="M0 30q20-40 40 0t40 0 40 0 40 0"/></g><g transform="translate(700 590) rotate(0) scale(0.6)"><path d="M20 0q3 17 20 20-17 3-20 20-3-17-20-20Q17 17 20 0z"/></g></svg>
+  <h2 class="center">Ideas for your first human character video</h2>
+  <table class="ideas" role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader">Video idea</th><th role="columnheader">What it could show</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row" class="mist"><th role="rowheader"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span><span class="name"><span class="sp">Product</span> presentation</span></th><td role="cell">Your AI presenter introduces your product and what it does</td></tr>
+      <tr role="row" class="peach"><th role="rowheader"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-voice"/></svg></span><span class="name"><span class="sp">Service</span> introduction</span></th><td role="cell">Your AI presenter explains who you help and how</td></tr>
+      <tr role="row" class="sky"><th role="rowheader"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg></span><span class="name"><span class="sp">Common</span> question</span></th><td role="cell">Your AI presenter answers something customers often ask you</td></tr>
+      <tr role="row" class="lilac"><th role="rowheader"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="name"><span class="sp">Offer</span> or launch</span></th><td role="cell">Your AI presenter announces something new from your business</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="grey" id="inside"><div class="wrap">
+  <div class="center">
+    <h2><span class="sp">Everything</span> it takes to make your reel</h2>
+    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+  </div>
+  <div class="stack">
+    <div class="label pill sage">What’s inside the playbook</div>
+    <div class="sheet"><ul>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-script"/></svg></span><span><b>Script:</b> written for you in Tamil or English, from your answers to a few simple questions</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span><span><b>AI presenter:</b> a realistic AI version of you, made from your photo</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-voice"/></svg></span><span><b>Voice:</b> a natural South Indian voice, or your own from a short recording</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg></span><span><b>Preview:</b> a 6 to 7 second clip to check the face, voice and lip movement</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-motion"/></svg></span><span><b>Editing:</b> captions, sound effects, extra footage and animated graphics that match your business</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span><b>Finished reel:</b> a vertical video of up to 60 seconds for Instagram, YouTube Shorts and WhatsApp status</span></li>
+        <li><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-caption"/></svg></span><span><b>Post text:</b> a short caption and hashtags, ready to copy and paste</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="wrap center" id="tools">
+  <h2>Tools Required for Video Creation</h2>
+  <p class="lead">You will need two tools and a clear photo of your face. The playbook sets up everything else for you.</p>
+  <ul class="tools">
+    <li class="tool"><ul><li class="say pill"><svg class="claude" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</li></ul><p><b>Claude:</b> a paid plan, using Claude Desktop or Claude Code. The playbook runs inside Claude.</p></li>
+    <li class="tool"><ul><li class="say pill"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>HeyGen</li></ul><p><b>HeyGen:</b> a paid plan. The Creator plan is all you need. HeyGen creates your AI presenter and its voice.</p></li>
+  </ul>
+  <p class="lead">Please use the tools specified for this playbook to create your videos.</p>
+</section>
+
+<section class="wrap" id="how" style="padding-top:0">
+  <div class="center">
+    <h2><span class="sp">From</span> your photo to a finished reel in 5 easy steps</h2>
+  </div>
+  <div class="how-body">
+    <!-- VIDEO PLACEHOLDER -->
+    <div class="reel r4" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg><span class="play"></span></div>
+    <ol class="steps">
+      <li><div><h3>Start your playbook.</h3><p>Open it in Claude and press enter. Choose Tamil or English, then choose how long your reel should be, up to 60 seconds.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span></li>
+      <li><div><h3>Share your photo.</h3><p>Attach a clear photo of your face in the chat. You can also add a voice recording, your logo, and product photos or clips.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-photo"/></svg></span></li>
+      <li><div><h3>Tell us about your business.</h3><p>Answer a few simple questions about what you do, who your customers are and what you want to promote. The playbook writes your script, and you say “Looks good” or “Change this”.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-ask"/></svg></span></li>
+      <li><div><h3>Check your preview.</h3><p>Watch a 6 to 7 second preview of your AI presenter. Check the face, voice and lip movement. Your full video is made once you approve.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-ok"/></svg></span></li>
+      <li><div><h3>Get your reel.</h3><p>The playbook edits your video with captions, sound effects and graphics, then tells you where it’s saved. If you want something changed, just ask in the same chat.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-share"/></svg></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="grey" id="who"><div class="wrap center">
+  <h2>For people who want to be on video without filming</h2>
+  <ul class="arc">
+    <li><div class="art"><img src="illustrations/business-owner.jpg" alt=""></div><span>Business owners who have no time to record videos</span></li>
+    <li><div class="art"><img src="illustrations/founder.jpg" alt=""></div><span>Founders who want to introduce their product themselves, without a camera</span></li>
+    <li><div class="art"><img src="illustrations/coach.jpg" alt=""></div><span>Consultants and coaches who want to build their personal brand</span></li>
+    <li><div class="art"><img src="illustrations/marketing.jpg" alt=""></div><span>Shops and D2C brands that want the owner’s face in their promotions</span></li>
+    <li><div class="art"><img src="illustrations/service.jpg" alt=""></div><span>Professionals who want to post reels without learning to edit</span></li>
+  </ul>
+</div></section>
+
+<section class="wrap center" id="pricing">
+  <h2><span class="sp">Make</span> human character videos yourself for ₹499</h2>
+  <div class="offer">
+    <div class="ticket"><h3>AI Human Character Video Playbook:</h3><p class="cost">₹499</p></div>
+    <div class="get">
+      <ul>
+        <li>A ready-made playbook that you open in Claude</li>
+        <li>Creates your script, AI presenter, voice and edited reel</li>
+        <li>Works in Tamil or English</li>
+        <li>You approve the script and preview before the full video is made</li>
+      </ul>
+      <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+    </div>
+  </div>
+  <div class="extra">
+    <div><p class="ask">Want us to make the videos?</p><h3>Done-for-you video creation:</h3><p class="fee"><b>₹40,000</b> <span>for 10 promotional videos</span></p></div>
+    <ul>
+        <li>Concepts, scripts, AI-generated characters and visuals</li>
+        <li>Voiceovers, editing, captions and branding</li>
+        <li>30–45 seconds each, in Tamil or English</li>
+      </ul>
+    <a class="btn ghostly" data-link="service" href="#pricing">Make my videos</a>
+  </div>
+</section>
+
+<section class="grey" id="faq"><div class="wrap">
+  <h2 class="center">FAQ</h2>
+  <div class="faq">
+      <details open><summary>What do I get for ₹499?</summary><p>The AI Human Character Video Playbook, a ready-made guide that you open in Claude. It turns your photo and your answers into a finished reel.</p></details>
+      <details><summary>Who appears in the video?</summary><p>A realistic AI version of you, made from the photo you share.</p></details>
+      <details><summary>Do I need to record myself?</summary><p>No. You only need a clear photo of your face. A voice recording is optional. Without one, the playbook uses a ready-made South Indian voice.</p></details>
+      <details><summary>Will I get a finished video?</summary><p>Yes. When you run the playbook and approve each step, it creates a finished reel and saves it on your computer.</p></details>
+      <details><summary>How long can my reel be?</summary><p>Up to 60 seconds. If you’re not sure, 30 to 45 seconds works well for most reels.</p></details>
+      <details><summary>Can I add my own branding?</summary><p>Yes. Share your logo, product photos or clips, and the playbook uses them in your reel.</p></details>
+      <details><summary>Can I ask for changes?</summary><p>Yes. Ask in the same chat and the playbook updates your reel. Making a new AI presenter video uses credits from your HeyGen plan.</p></details>
+  </div>
+</div></section>
+
+<div class="final">
+  
+  <div class="wrap center">
+    <div class="head"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#grin"/></svg></div>
+    <h2><span class="sp">Share</span> your photo. The playbook makes your reel. You approve.</h2>
+    <p class="lead">Get the AI Human Character Video Playbook for ₹499, open it in Claude and start with your photo.</p>
+    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+  </div>
+  <footer class="foot">
+  <p><b>AI Human Character Video Playbook.</b> An independent product, not endorsed by Anthropic or HeyGen. We do not guarantee views or sales.</p>
+  <p class="sup">Support: <a data-support>your support email</a></p>
+  <nav aria-label="Policies">
+    <a data-link="terms">Terms</a>
+    <a data-link="privacy">Privacy</a>
+    <a data-link="refunds">Refunds</a>
+    <a data-link="delivery">Delivery</a>
+    <a data-link="contact">Contact</a>
+  </nav>
+</footer>
+</div>
+
+</main>
+
+<script>
+/* ---- EDIT THESE: where the buttons go. While empty, they scroll to Pricing. ---- */
+const LINKS = {
+  playbook: "",   // "Get my playbook"  -> your ₹499 payment page
+  service:  "",   // "Make my videos"   -> your WhatsApp / contact / payment link
+  terms:    "",   // footer links -> your policy and contact pages
+  privacy:  "",
+  refunds:  "",
+  delivery: "",
+  contact:  ""
+};
+
+document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
+
+const SUPPORT = "";   // footer support email
+if (SUPPORT) { const a = document.querySelector("[data-support]"); a.textContent = SUPPORT; a.href = "mailto:" + SUPPORT; }
+
+/* show the glass bar once the top menu has scrolled away */
+const bar = document.querySelector(".bar");
+const showBar = () => bar.classList.toggle("show", document.querySelector("header.nav").getBoundingClientRect().bottom < 0);
+addEventListener("scroll", showBar, { passive: true }); showBar();
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Fill any placeholder that has a data-video path */
+document.querySelectorAll(".reel[data-video]").forEach(r => {
+  if (!r.dataset.video) return;
+  const v = document.createElement("video");
+  Object.assign(v, { src: r.dataset.video, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm });
+  r.replaceChildren(v);
+});
+
+/* Darken the icon of the step being read */
+const steps = [...document.querySelectorAll(".steps li")];
+const mark = () => {
+  const line = innerHeight * .45, end = steps[steps.length - 1].getBoundingClientRect().bottom;
+  const now = end > innerHeight * .2 ? steps.filter(li => li.getBoundingClientRect().top < line).pop() : null;
+  steps.forEach(li => li.classList.toggle("on", li === now));
+};
+addEventListener("scroll", mark, { passive: true });
+addEventListener("resize", mark);
+mark();
+</script>
+</body>
+</html>
