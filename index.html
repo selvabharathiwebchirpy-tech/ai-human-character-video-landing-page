@@ -60,8 +60,8 @@ section{padding-block:var(--pad)}
 .nav li a:hover{text-decoration:underline;text-underline-offset:5px}
 .nav .btn{justify-self:end;min-height:46px;padding:0 22px;font-size:15px}
 .top{position:relative;padding-top:clamp(14px,3vh,34px)}
-.top h1 > span{display:block}
-.top .sub{font-size:20px;margin-top:18px;color:#333}
+.top h1{font-size:clamp(38px,min(4.8vw,8vh),68px);max-width:12em;margin-inline:auto}
+.top .sub{font-size:20px;max-width:40em;margin:18px auto 0;color:#333}
 .price{margin-top:6px;font-weight:400}
 .top .btn{margin-top:22px}
 .float{position:absolute;z-index:2;height:50px;padding:0 20px;gap:5px}
@@ -344,10 +344,10 @@ section{padding-block:var(--pad)}
   <div class="top wrap center">
     <div class="float pill sage f1" aria-hidden="true"><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:24px"></i><i style="--h:16px"></i><i style="--h:22px"></i><i style="--h:9px"></i></div>
     <div class="float pill f2" aria-hidden="true"><span style="background:var(--butter)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#grin"/></svg></span><span style="background:var(--pink)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#smile"/></svg></span><span style="background:var(--aqua)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg></span></div>
-    <h1><span><span class="sp">Tired</span> of retakes?</span> <span>Turn one photo into a finished reel</span></h1>
-    <p class="sub">A step-by-step playbook for turning your photo into a realistic AI presenter for your promo video.</p>
+    <h1><span class="sp">Create</span> business promo videos with an AI version of you without filming.</h1>
+    <p class="sub">A step-by-step playbook to turn your photo into promotional reels, with scripts, voiceovers and captions.</p>
     <p class="price">₹499 · AI Human Character Video Playbook</p>
-    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+    <a class="btn" data-link="playbook" href="#pricing">Get Your Playbook - ₹499</a>
   </div>
   <!-- VIDEO PLACEHOLDERS: put a file path in data-video, e.g. data-video="videos/reel-1.mp4" -->
   <div class="fan">
@@ -464,13 +464,21 @@ section{padding-block:var(--pad)}
 <section class="grey" id="faq"><div class="wrap">
   <h2 class="center">FAQ</h2>
   <div class="faq">
-      <details open><summary>What do I get for ₹499?</summary><p>The AI Human Character Video Playbook, a ready-made guide that you open in Claude. It turns your photo and your answers into a finished reel.</p></details>
-      <details><summary>Who appears in the video?</summary><p>A realistic AI version of you, made from the photo you share.</p></details>
-      <details><summary>Do I need to record myself?</summary><p>No. You only need a clear photo of your face. A voice recording is optional. Without one, the playbook uses a ready-made South Indian voice.</p></details>
-      <details><summary>Will I get a finished video?</summary><p>Yes. When you run the playbook and approve each step, it creates a finished reel and saves it on your computer.</p></details>
-      <details><summary>How long can my reel be?</summary><p>Up to 60 seconds. If you’re not sure, 30 to 45 seconds works well for most reels.</p></details>
-      <details><summary>Can I add my own branding?</summary><p>Yes. Share your logo, product photos or clips, and the playbook uses them in your reel.</p></details>
-      <details><summary>Can I ask for changes?</summary><p>Yes. Ask in the same chat and the playbook updates your reel. Making a new AI presenter video uses credits from your HeyGen plan.</p></details>
+      <details open><summary>What do I get for ₹499?</summary><p>You receive the AI Human Character Video Playbook, a ready-made workflow you use in Claude to create promotional videos featuring an AI version of yourself.</p></details>
+      <details><summary>Does ₹499 include a finished video?</summary><p>₹499 buys the playbook. You use it with your own Claude and HeyGen accounts to create your videos. Webchirpy’s done-for-you service is available separately.</p></details>
+      <details><summary>How does it work?</summary><p>Open the playbook in Claude, share a clear photo and answer questions about your business. Follow the workflow to review your script, AI presenter, voiceover and finished reel.</p></details>
+      <details><summary>What tools do I need?</summary><p>You need paid Claude and HeyGen plans, a computer and a clear photo of your face. These subscriptions are purchased separately and are not included in ₹499.</p></details>
+      <details><summary>Do I need to film myself?</summary><p>No filming is required. You provide a clear photo to create your AI presenter. You can optionally provide a voice recording.</p></details>
+      <details><summary>Who appears in the video?</summary><p>A realistic AI version of you, created from the photo you provide. Its appearance and movements may differ from a real recording.</p></details>
+      <details><summary>Can I use my own voice?</summary><p>You can provide a voice recording to use with the workflow. Alternatively, you can choose an available AI voice.</p></details>
+      <details><summary>Which languages are supported?</summary><p>The playbook supports Tamil and English, with voiceovers and matching captions.</p></details>
+      <details><summary>Do I need video-editing experience?</summary><p>You don’t need editing experience. You will need to complete the initial setup, follow the instructions and approve each stage.</p></details>
+      <details><summary>Can I add my business branding?</summary><p>Yes. You can provide your logo, product photos and relevant clips to include in your video.</p></details>
+      <details><summary>How long can my video be?</summary><p>The workflow supports promotional reels of up to 60 seconds.</p></details>
+      <details><summary>Can I make changes?</summary><p>Yes. Review the script and preview, then request changes before creating the full video. Regenerating presenter footage may use additional HeyGen credits.</p></details>
+      <details><summary>How will I receive the playbook?</summary><p>After successful payment through Razorpay, we’ll send the playbook to the email address you provide at checkout.</p></details>
+      <details><summary>What if I don’t receive the playbook?</summary><p>Check your spam and promotions folders. If you still cannot find it, contact <a href="mailto:hello@webchirpy.com">hello@webchirpy.com</a> with your payment reference.</p></details>
+      <details><summary>Can Webchirpy create the videos for me?</summary><p>Yes. Our separate done-for-you package includes 10 promotional videos for ₹40,000, covering concepts, scripts, visuals, voiceovers, editing, captions and branding.</p></details>
   </div>
 </div></section>
 
@@ -484,13 +492,11 @@ section{padding-block:var(--pad)}
   </div>
   <footer class="foot">
   <p><b>AI Human Character Video Playbook.</b> An independent product, not endorsed by Anthropic or HeyGen. We do not guarantee views or sales.</p>
-  <p class="sup">Support: <a data-support>your support email</a></p>
+  <p class="sup">Support: <a data-support href="mailto:hello@webchirpy.com">hello@webchirpy.com</a></p>
   <nav aria-label="Policies">
     <a data-link="terms">Terms</a>
     <a data-link="privacy">Privacy</a>
-    <a data-link="refunds">Refunds</a>
-    <a data-link="delivery">Delivery</a>
-    <a data-link="contact">Contact</a>
+    <a data-link="contact" href="tel:+919385295862">Contact: +91 93852 95862</a>
   </nav>
 </footer>
 </div>
@@ -504,14 +510,12 @@ const LINKS = {
   service:  "",   // "Make my videos"   -> your WhatsApp / contact / payment link
   terms:    "",   // footer links -> your policy and contact pages
   privacy:  "",
-  refunds:  "",
-  delivery: "",
-  contact:  ""
+  contact:  "tel:+919385295862"
 };
 
 document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
 
-const SUPPORT = "";   // footer support email
+const SUPPORT = "hello@webchirpy.com";   // footer support email
 if (SUPPORT) { const a = document.querySelector("[data-support]"); a.textContent = SUPPORT; a.href = "mailto:" + SUPPORT; }
 
 /* show the glass bar once the top menu has scrolled away */
